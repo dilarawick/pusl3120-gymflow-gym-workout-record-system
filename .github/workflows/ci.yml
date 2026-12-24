@@ -2,9 +2,9 @@ name: GymFlow CI/CD Pipeline
 
 on:
   push:
-    branches: [main, develop, 'feature/**']
+    branches: [main, dev, develop, 'feature/**']
   pull_request:
-    branches: [main, develop]
+    branches: [main, dev, develop]
 
 jobs:
   client-quality-and-tests:
