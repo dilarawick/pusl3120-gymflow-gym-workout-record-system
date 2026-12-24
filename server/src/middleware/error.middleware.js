@@ -1,12 +1,12 @@
-/*
- * ============================================================================
- * EXPRESS 404 & GLOBAL ERROR HANDLING MIDDLEWARE
- * File: server/src/middleware/error.middleware.js
- * Owner: Shared Backend Infrastructure
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Export notFoundHandler returning HTTP 404 JSON error for unmatched routes.
- * 2. Export globalErrorHandler catching unhandled controller/database errors
- *    and returning standardized JSON error responses.
- * ============================================================================
- */
+import { sendError } from '../utils/apiResponse.js';
+
+export function notFoundHandler(req, res) {
+  return sendError(res, 404, `Route not found: ${req.method} ${req.originalUrl}`);
+}
+
+// eslint-disable-next-line no-unused-vars
+export function globalErrorHandler(err, req, res, next) {
+  const statusCode = err.statusCode || 500;
+  const message = err.message || 'Internal Server Error';
+  return sendError(res, statusCode, message);
+}

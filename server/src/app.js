@@ -1,14 +1,36 @@
-/*
- * ============================================================================
- * GYMFLOW EXPRESS APPLICATION FACTORY
- * File: server/src/app.js
- * Owner: Shared Backend Infrastructure (Exported for Supertest Integration Tests)
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Create and configure an Express application instance.
- * 2. Register CORS and JSON body-parsing middleware.
- * 3. Expose GET /api/health endpoint returning service health status.
- * 4. Mount the aggregated API router at /api from ./routes/index.js.
- * 5. Register 404 not-found and global error-handling middlewares.
- * ============================================================================
- */
+import express from 'express';
+import cors from 'cors';
+import { env } from './config/env.js';
+import apiRouter from './routes/index.js';
+import {
+  notFoundHandler,
+  globalErrorHandler
+} from './middleware/error.middleware.js';
+
+export function createApp() {
+  const app = express();
+
+  app.use(
+    cors({
+      origin: env.clientOrigin,
+      credentials: true
+    })
+  );
+  app.use(express.json());
+
+  app.get('/api/health', (req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'gymflow-api',
+      status: 'healthy',
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  app.use('/api', apiRouter);
+
+  app.use(notFoundHandler);
+  app.use(globalErrorHandler);
+
+  return app;
+}

@@ -1,15 +1,30 @@
-/*
- * ============================================================================
- * GYMFLOW BACKEND HTTP & WEBSOCKET SERVER BOOTSTRAP
- * File: server/src/server.js
- * Owner: Shared Backend Infrastructure & Member 07 (Socket.IO Bootstrap)
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Connect to MongoDB using connectDatabase from ./config/db.js.
- * 2. Initialize the Express application via createApp from ./app.js.
- * 3. Create a Node HTTP server and attach a Socket.IO Server instance with
- *    CORS configured for the React client origin.
- * 4. Register real-time WebSocket event handlers from ./sockets/socketHandler.js.
- * 5. Start listening on the configured PORT.
- * ============================================================================
- */
+import http from 'node:http';
+import { Server } from 'socket.io';
+import { createApp } from './app.js';
+import { connectDatabase } from './config/db.js';
+import { env } from './config/env.js';
+
+async function bootstrap() {
+  await connectDatabase();
+
+  const app = createApp();
+  const httpServer = http.createServer(app);
+
+  const io = new Server(httpServer, {
+    cors: {
+      origin: env.clientOrigin,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+    }
+  });
+
+  app.set('io', io);
+
+  httpServer.listen(env.port, () => {
+    console.log(`GymFlow API & WebSocket server listening on port ${env.port}`);
+  });
+}
+
+bootstrap().catch((error) => {
+  console.error('Failed to bootstrap GymFlow server:', error);
+  process.exit(1);
+});

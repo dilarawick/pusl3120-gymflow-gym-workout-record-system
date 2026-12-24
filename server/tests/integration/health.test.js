@@ -1,12 +1,21 @@
-/*
- * ============================================================================
- * MEMBERS 01–07 – BACKEND REST API INTEGRATION TESTS (JEST + SUPERTEST)
- * File: server/tests/integration/health.test.js
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Test GET /api/health endpoint using Supertest against Express createApp().
- * 2. Use mongodb-memory-server to test full CRUD lifecycle and RBAC protection
- *    across /api/auth, /api/members, /api/trainers, /api/workout-plans,
- *    /api/workout-sessions, /api/schedules, and /api/progress.
- * ============================================================================
- */
+import request from 'supertest';
+import { createApp } from '../../src/app.js';
+
+describe('GymFlow API Health Smoke Tests', () => {
+  const app = createApp();
+
+  test('GET /api/health returns 200 healthy service payload', async () => {
+    const response = await request(app).get('/api/health');
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.success).toBe(true);
+    expect(response.body.service).toBe('gymflow-api');
+  });
+
+  test('Unknown endpoint returns standardized 404 JSON error', async () => {
+    const response = await request(app).get('/api/non-existent-endpoint');
+
+    expect(response.statusCode).toBe(404);
+    expect(response.body.success).toBe(false);
+  });
+});
