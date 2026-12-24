@@ -1,0 +1,41 @@
+# Dependencies (PUSL3120 D2: never commit node_modules)
+node_modules/
+**/node_modules/
+
+# Build & Coverage artifacts
+dist/
+**/dist/
+build/
+coverage/
+**/coverage/
+.nyc_output/
+
+# Playwright & E2E artifacts
+playwright-report/
+test-results/
+blob-report/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

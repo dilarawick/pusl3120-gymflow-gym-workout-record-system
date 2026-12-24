@@ -1,0 +1,22 @@
+{
+  "name": "pusl3120-gymflow-gym-workout-record-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GymFlow Full-Stack Gym Workout Record System - PUSL3120 Coursework",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint",
+    "test:client": "npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test": "npm run test:client && npm run test:server",
+    "test:e2e": "npx playwright test --config=tests/e2e/playwright.config.js",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

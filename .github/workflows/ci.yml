@@ -1,0 +1,68 @@
+name: GymFlow CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  client-quality-and-tests:
+    name: Frontend Lint, Unit Tests & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install client dependencies
+        run: npm install
+      - name: Static code analysis (ESLint)
+        run: npm run lint
+      - name: Run frontend unit tests (Vitest + RTL)
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
+
+  server-quality-and-tests:
+    name: Backend Lint, Unit & Integration Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install server dependencies
+        run: npm install
+      - name: Static code analysis (ESLint)
+        run: npm run lint
+      - name: Run backend unit & Supertest integration tests (Jest)
+        run: npm test
+
+  sonarcloud-static-metrics:
+    name: Static Code Metrics (SonarCloud)
+    needs: [client-quality-and-tests, server-quality-and-tests]
+    if: ${{ vars.ENABLE_SONARCLOUD == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  docker-distributed-build:
+    name: Distributed Containers Build Verification
+    needs: [client-quality-and-tests, server-quality-and-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and build Docker Compose stack
+        run: docker compose build

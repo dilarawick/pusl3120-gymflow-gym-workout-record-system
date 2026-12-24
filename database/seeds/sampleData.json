@@ -1,0 +1,52 @@
+{
+  "members": [
+    {
+      "name": "Alex Johnson",
+      "email": "alex@gmail.com",
+      "phone": "0771234567",
+      "membership": "Premium",
+      "goal": "Build Muscle",
+      "status": "Active"
+    },
+    {
+      "name": "Sarah Williams",
+      "email": "sarah@gmail.com",
+      "phone": "0712345678",
+      "membership": "Standard",
+      "goal": "Weight Management",
+      "status": "Active"
+    }
+  ],
+  "trainers": [
+    {
+      "name": "Daniel Perera",
+      "email": "daniel@gmail.com",
+      "phone": "0771112233",
+      "specialization": "Strength & Conditioning",
+      "experienceYears": 5,
+      "status": "Active"
+    },
+    {
+      "name": "Nethmi Silva",
+      "email": "nethmi@gmail.com",
+      "phone": "0712223344",
+      "specialization": "Yoga & Flexibility",
+      "experienceYears": 4,
+      "status": "Active"
+    }
+  ],
+  "workoutPlans": [
+    {
+      "name": "Full Body Strength",
+      "category": "Strength",
+      "difficulty": "Intermediate",
+      "duration": 60,
+      "description": "A complete strength workout focusing on all major muscle groups.",
+      "exercises": [
+        { "name": "Squats", "sets": 3, "reps": 12, "rest": 60 },
+        { "name": "Push-ups", "sets": 3, "reps": 10, "rest": 45 },
+        { "name": "Dumbbell Rows", "sets": 3, "reps": 12, "rest": 60 }
+      ]
+    }
+  ]
+}

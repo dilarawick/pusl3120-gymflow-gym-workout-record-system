@@ -1,0 +1,33 @@
+.ta-page { display: flex; flex-direction: column; gap: 20px; }
+.ta-page .trainer-page-heading { margin-bottom: 0; }
+.ta-card { background: #15191b; border: 1px solid #292e31; border-radius: 13px; padding: 22px; }
+.ta-card h3 { margin: 0 0 12px; }
+.ta-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+.ta-page label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #92999d; }
+.ta-member { max-width: 320px; }
+.ta-page select, .ta-page input { background: #1a1e20; color: #fff; border: 1px solid #303638; border-radius: 8px; padding: 11px; font: inherit; color-scheme: dark; }
+.ta-page button { font: inherit; cursor: pointer; }
+.ta-month { display: flex; align-items: center; justify-content: space-between; }
+.ta-month h3 { margin: 0; }
+.ta-month button { background: none; border: 1px solid #303638; border-radius: 8px; color: #fff; padding: 6px 9px; }
+.ta-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; text-align: center; }
+.ta-calendar span { font-size: 11px; color: #92999d; }
+.ta-calendar button { background: #1a1e20; color: #fff; border: 2px solid transparent; border-radius: 8px; padding: 10px 0; }
+.ta-calendar button.present, .ta-legend .present { background: #a3e600; color: #090b0d; }
+.ta-calendar button.late, .ta-legend .late { background: #f5a524; color: #090b0d; }
+.ta-calendar button.selected { border-color: #fff; }
+.ta-calendar button:disabled { opacity: .3; cursor: not-allowed; }
+.ta-legend { font-size: 12px; color: #92999d; }
+.ta-legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px; }
+.ta-date { color: #92999d; font-size: 13px; margin: 0 0 16px; }
+.ta-form { display: flex; flex-direction: column; gap: 14px; }
+.ta-form p { margin: 0; font-size: 13px; color: #a3e600; }
+.ta-save, .ta-remove { display: flex; justify-content: center; gap: 8px; padding: 12px; border-radius: 8px; }
+.ta-save { background: #a3e600; border: none; color: #090b0d; font-weight: 700; }
+.ta-remove { background: none; border: 1px solid #5a2f33; color: #ff8b8b; }
+.ta-scroll { overflow-x: auto; }
+.ta-page table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ta-page th, .ta-page td { text-align: left; padding: 10px; border-bottom: 1px solid #292e31; white-space: nowrap; }
+@media (max-width: 900px) { .ta-grid { grid-template-columns: 1fr; } }
+.ta-page { text-align: left; }
+.ta-page .trainer-page-heading p { letter-spacing: normal; font-weight: 400; }
