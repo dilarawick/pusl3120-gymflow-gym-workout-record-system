@@ -16,7 +16,16 @@ export function createApp() {
       credentials: true
     })
   );
+
   app.use(express.json());
+
+  // Backend health check
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      success: true,
+      message: 'GymFlow Backend is running!'
+    });
+  });
 
   app.get('/api/health', (req, res) => {
     res.status(200).json({
