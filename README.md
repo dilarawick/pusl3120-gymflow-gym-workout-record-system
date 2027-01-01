@@ -30,15 +30,16 @@ pusl3120-gymflow-gym-workout-record-system/
 │   ├── public/                       # GymFlow banners, icons & visual assets
 │   ├── src/
 │   │   ├── assets/                   # Brand assets
+│   │   ├── components/               # Shared UI components (AttendanceCalendar, ProgressModal)
 │   │   ├── context/                  # AuthContext & SocketContext providers
 │   │   ├── hooks/                    # useAuth & useSocket custom hooks
 │   │   ├── pages/
 │   │   │   ├── auth/                 # LoginPage & RegisterPage (Member 01)
-│   │   │   ├── admin/                # AdminDashboard + Members, Trainers, Memberships, Attendance, Workouts, Settings
-│   │   │   ├── trainer/              # TrainerDashboard + Members, Plans, Tracking, Schedule, Attendance, Progress, Settings
-│   │   │   └── member/               # MemberDashboard + MyTrainer, Plans, Completed, History, Progress, Membership
+│   │   │   ├── admin/                # AdminDashboard + Overview, Members, Trainers, Memberships, Attendance, Workouts, Settings
+│   │   │   ├── trainer/              # TrainerDashboard + Overview, Members, Plans, Tracking, Schedule, Attendance, Progress, Settings
+│   │   │   └── member/               # MemberDashboard + Overview, MyTrainer, MyAttendance, Plans, Completed, History, Progress, Membership
 │   │   ├── services/                 # Modular REST API & Socket.IO client services (M01–M07)
-│   │   ├── store/                    # Shared external stores (attendanceStore)
+│   │   ├── store/                    # Shared external stores (server-backed attendanceStore)
 │   │   ├── styles/                   # GymFlow dark + lime theme stylesheets
 │   │   ├── App.jsx                   # Role-aware root router shell
 │   │   └── main.jsx                  # Application entry point
@@ -79,6 +80,20 @@ pusl3120-gymflow-gym-workout-record-system/
 ├── sonar-project.properties          # Static code analysis metrics config
 └── package.json                      # Root convenience scripts
 ```
+
+---
+
+## Final Feature Scope & 7-Member Comment Guides
+
+All assigned module files in `client/src/` and `server/src/` contain **comment-only implementation guides** (no pre-filled code) so each team member writes and commits their own code. See [docs/MEMBER_IMPLEMENTATION_GUIDE.md](docs/MEMBER_IMPLEMENTATION_GUIDE.md) for the full ownership checklist.
+
+- **Member 01 – Auth & Security:** Public Member registration, role-verified login with "Remember me" (1-day vs 30-day session), 15-minute inactivity auto-logout, multi-tab session sync, brute-force rate limiting (HTTP 429), and authenticated password change (`POST /api/auth/password`) that revokes other devices' sessions.
+- **Member 02 – Member, Membership & Admin Overview:** Admin Member CRUD (generating a one-time temporary password, trainer assignment, and membership plan snapshot with `startDate`/`endDate`/`paid`), Membership Plan CRUD (HTTP 409 deletion guard when members are assigned), Member `MyMembership` + Change Password, live `GET /api/admin/overview` metrics/activity feed, and Admin Settings (`profile`, `gym`, `notifications`).
+- **Member 03 – Trainer Management:** Admin Trainer CRUD with one-time temporary password, Trainer self-profile editing (`GET/PUT /api/profile`), Member assigned-trainer view (`GET /api/my-trainer`) with upcoming scheduled sessions, and dynamic Trainer Overview stats (completed sessions & training hours).
+- **Member 04 – Workout Plan Management:** Role-scoped Workout Plans (`GET/POST/PUT/DELETE /api/plans`), Admin & Trainer dynamic multi-exercise editors (sets, reps, rest, `Weight Training` category), history-safe reassignment, and Member daily exercise checklist toggling (`PUT /api/plans/:id/progress`).
+- **Member 05 – Workout Tracking Management:** Snapshot `workout_logs` preserving history across plan edits/deletions, Trainer/Admin status override (`Completed` / `Pending` via `PUT /api/workouts/:id`), and client-side derivation of unfinished workouts (`Pending` today, `Missed` afterwards).
+- **Member 06 – Training Schedule & Attendance:** Trainer-booked training sessions (`GET/POST/PUT/DELETE /api/schedule`) visible to assigned members, server-backed attendance (`GET/PUT/DELETE /api/attendance`) with 10-second & focus auto-refresh (`attendanceStore.js`), shared `AttendanceCalendar` & `AttendanceHistory`, and read-only Member `MyAttendance` portal.
+- **Member 07 – Member Progress & WebSockets:** Trainer-updated fitness goals & current/target weights (`GET /api/progress`, `PUT /api/progress/:memberId`, daily `weight_log`, and `ProgressModal`), Member `MyProgress` analytics (Recharts weekly bar & category pie charts, Goal/Weight & Workout Status cards, dynamic locked/achieved milestones), and real-time Socket.IO notifications.
 
 ---
 

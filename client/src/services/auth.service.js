@@ -4,9 +4,12 @@
  * File: client/src/services/auth.service.js
  * ============================================================================
  * ADD FINAL CODE HERE:
- * 1. Implement user registration request (POST /api/auth/register).
- * 2. Implement user login request (POST /api/auth/login).
- * 3. Implement user logout request (POST /api/auth/logout).
- * 4. Implement current session lookup and admin user-role management calls.
+ * 1. Refer to src/authApi.js in the final GymFlow reference folder.
+ * 2. Implement getCurrentUser() (GET /api/auth/me).
+ * 3. Implement login({ email, password, role, remember }) (POST /api/auth/login).
+ * 4. Implement register({ name, email, phone, password }) (POST /api/auth/register).
+ * 5. Implement logout() (POST /api/auth/logout).
+ * 6. Implement changePassword(currentPassword, newPassword) (POST /api/auth/password).
+ * 7. Implement admin user-role management calls as needed.
  * ============================================================================
  */

@@ -52,8 +52,8 @@ This guarantees that **each of the 7 group members writes, commits, and pushes t
 
 - **Member 06 – Training Schedule Management**
   - Backend: `server/src/models/TrainingSchedule.model.js`, `server/src/controllers/schedule.controller.js`, `server/src/routes/schedule.routes.js`
-  - Frontend: `client/src/pages/trainer/TrainerSchedule.jsx`, `client/src/pages/admin/AttendanceManagement.jsx`, `client/src/pages/trainer/TrainerAttendance.jsx`, `client/src/store/attendanceStore.js`, `client/src/services/schedule.service.js`
+  - Frontend: `client/src/pages/trainer/TrainerSchedule.jsx`, `client/src/pages/admin/AttendanceManagement.jsx`, `client/src/pages/trainer/TrainerAttendance.jsx`, `client/src/pages/member/MyAttendance.jsx`, `client/src/components/AttendanceCalendar.jsx`, `client/src/store/attendanceStore.js`, `client/src/services/schedule.service.js`
 
 - **Member 07 – Member Progress & WebSocket Communication**
   - Backend: `server/src/models/ProgressRecord.model.js`, `server/src/controllers/progress.controller.js`, `server/src/routes/progress.routes.js`, `server/src/sockets/socketHandler.js`
-  - Frontend: `client/src/pages/member/MyProgress.jsx`, `client/src/pages/trainer/TrainerMemberProgress.jsx`, `client/src/context/SocketContext.jsx`, `client/src/hooks/useSocket.js`, `client/src/services/progress.service.js`, `client/src/services/socket.service.js`
+  - Frontend: `client/src/pages/member/MyProgress.jsx`, `client/src/pages/trainer/TrainerMemberProgress.jsx`, `client/src/components/ProgressModal.jsx`, `client/src/context/SocketContext.jsx`, `client/src/hooks/useSocket.js`, `client/src/services/progress.service.js`, `client/src/services/socket.service.js`

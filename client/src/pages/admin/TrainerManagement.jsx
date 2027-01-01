@@ -4,12 +4,15 @@
  * File: client/src/pages/admin/TrainerManagement.jsx
  * ============================================================================
  * ADD FINAL CODE HERE:
- * 1. Refer to the Trainers management section of src/AdminDashboard.jsx in the
- *    GymFlow UI reference project.
- * 2. Render Total, Active, and Inactive trainer summary cards.
- * 3. Implement trainer search and table listing contact details,
- *    specializations, and status badges.
- * 4. Implement Add/Edit Trainer modal, Delete confirmation, and trainer
- *    assignments connected to trainer.service.js (/api/trainers).
+ * 1. Refer to the Trainers management section and Add/Edit Trainer modal of
+ *    src/AdminDashboard.jsx in the final GymFlow reference folder.
+ * 2. Load trainers via GET /api/admin/trainers; render Total, Active, and
+ *    Inactive trainer summary cards and searchable table (contact details,
+ *    specialization badge, status badge).
+ * 3. Implement Add / Edit Trainer modal with specialization dropdown preserving
+ *    trainer-chosen values ('Strength & Conditioning', 'Weight Management',
+ *    'General Fitness') alongside admin presets.
+ * 4. Display the server-generated one-time temporary password via window.prompt
+ *    when creating a new trainer, and wire Delete confirmation to trainer.service.js.
  * ============================================================================
  */
