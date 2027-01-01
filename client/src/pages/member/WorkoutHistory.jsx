@@ -5,10 +5,12 @@
  * ============================================================================
  * ADD FINAL CODE HERE:
  * 1. Refer to the Workout History section of src/MemberDashboard.jsx in the
- *    GymFlow UI reference project.
- * 2. Retrieve member workout history from workoutSession.service.js
- *    (/api/workout-sessions).
- * 3. Implement search input and status filter (All, Completed, Pending, Missed)
- *    over the chronological Activity Records table.
+ *    final GymFlow reference folder.
+ * 2. Retrieve member workout logs from GET /api/workouts (with unfinished
+ *    status derived as Pending for today and Missed for past dates).
+ * 3. Render Total Sessions, Completed, and Missed Sessions summary cards.
+ * 4. Implement search input (by workout name or category), status filter
+ *    (All, Completed, Missed), and reverse-chronological Activity Records table
+ *    with empty-state fallback.
  * ============================================================================
  */

@@ -4,13 +4,14 @@
  * File: client/src/services/progress.service.js
  * ============================================================================
  * ADD FINAL CODE HERE:
- * 1. Implement retrieve member fitness progress records (GET /api/progress).
- * 2. Implement retrieve single progress record by ID (GET /api/progress/:id).
- * 3. Implement record new member fitness progress and achievements
- *    (POST /api/progress).
- * 4. Implement update progress statistics and trainer feedback
- *    (PUT /api/progress/:id).
- * 5. Implement delete progress record (DELETE /api/progress/:id).
- * 6. Implement retrieve notification history (GET /api/progress/notifications).
+ * 1. Implement retrieve member fitness progress records (GET /api/progress)
+ *    returning goal, currentWeight, targetWeight, totalWorkouts, and
+ *    completedWorkouts (scoped to own record for Member, assigned members for
+ *    Trainer).
+ * 2. Implement update member fitness goal and weight by Trainer:
+ *    PUT /api/progress/:memberId with { goal, currentWeight, targetWeight, date }.
+ * 3. Implement retrieve single progress record, create, and delete helpers as
+ *    needed for full CRUD coverage.
+ * 4. Implement retrieve notification history (GET /api/progress/notifications).
  * ============================================================================
  */

@@ -4,8 +4,10 @@
  * File: server/src/routes/progress.routes.js
  * ============================================================================
  * ADD FINAL CODE HERE:
- * 1. Define GET /notifications, GET /, GET /:id, POST /, PUT /:id, and
- *    DELETE /:id routes connected to progressController.
- * 2. Apply JWT authentication and role authorization guards.
+ * 1. Refer to server/progress.js in the final GymFlow reference folder.
+ * 2. Define GET /api/progress (Trainer/Member) and PUT /api/progress/:memberId
+ *    (Trainer) connected to progressController.
+ * 3. Define GET /api/progress/notifications and any additional CRUD routes
+ *    guarded by authentication and role authorization middlewares.
  * ============================================================================
  */

@@ -31,3 +31,12 @@
 @media (max-width: 900px) { .ta-grid { grid-template-columns: 1fr; } }
 .ta-page { text-align: left; }
 .ta-page .trainer-page-heading p { letter-spacing: normal; font-weight: 400; }
+
+/*
+ * ============================================================================
+ * ADD FINAL CSS UPDATES HERE (Refer to src/TrainerAttendance.css in final):
+ * 1. Member 06 (MyAttendance inside MemberDashboard):
+ *    - Style .member-content .ta-page h2 (color: #fff; margin: 0 0 6px;)
+ *    - Style .member-content .ta-page h3 (color: #fff;)
+ * ============================================================================
+ */

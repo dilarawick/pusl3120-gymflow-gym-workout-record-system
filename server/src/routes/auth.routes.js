@@ -4,9 +4,10 @@
  * File: server/src/routes/auth.routes.js
  * ============================================================================
  * ADD FINAL CODE HERE:
- * 1. Define POST /register, POST /login, and POST /logout routes connected to
- *    authController.
- * 2. Define protected GET /me and Admin user-role management routes guarded by
- *    authenticateJwt and authorizeRoles middlewares.
+ * 1. Refer to server/app.js in the final GymFlow reference folder.
+ * 2. Define POST /register, POST /login, GET /me, POST /logout, and
+ *    POST /password (authenticated password change) connected to authController.
+ * 3. Guard protected and Admin user-role management routes with auth and
+ *    authorizeRoles middlewares.
  * ============================================================================
  */
