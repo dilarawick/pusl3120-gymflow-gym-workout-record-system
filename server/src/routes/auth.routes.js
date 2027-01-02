@@ -1,13 +1,26 @@
-/*
- * ============================================================================
- * MEMBER 01 – AUTHENTICATION & USER SECURITY ROUTES (/api/auth)
- * File: server/src/routes/auth.routes.js
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Refer to server/app.js in the final GymFlow reference folder.
- * 2. Define POST /register, POST /login, GET /me, POST /logout, and
- *    POST /password (authenticated password change) connected to authController.
- * 3. Guard protected and Admin user-role management routes with auth and
- *    authorizeRoles middlewares.
- * ============================================================================
- */
+//  /api/auth. There is no public sign-up: an Admin creates accounts.
+import { Router } from 'express';
+import * as auth from '../controllers/auth.controller.js';
+import { authenticate, hardenRequests } from '../middleware/auth.middleware.js';
+import { authorizeRoles } from '../middleware/role.middleware.js';
+
+// Passes errors from async handlers to the global error handler
+const handle = (handler) => (req, res, next) =>
+  Promise.resolve(handler(req, res, next)).catch(next);
+
+const router = Router();
+const admin = [authenticate, authorizeRoles('Admin')];
+
+router.use(hardenRequests);
+
+router.post('/login', handle(auth.login));
+router.get('/me', handle(auth.getCurrentUser));
+router.post('/logout', handle(auth.logout));
+router.post('/password', authenticate, handle(auth.changePassword));
+
+router.get('/users', admin, handle(auth.listUsers));
+router.post('/users', admin, handle(auth.createUser));
+router.patch('/users/:id', admin, handle(auth.updateUser));
+router.delete('/users/:id', admin, handle(auth.deleteUser));
+
+export default router;
