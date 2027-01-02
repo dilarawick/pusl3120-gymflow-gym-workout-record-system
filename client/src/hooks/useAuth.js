@@ -1,11 +1,9 @@
-/*
- * ============================================================================
- * MEMBER 01 – CUSTOM AUTH HOOK
- * File: client/src/hooks/useAuth.js
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Consume AuthContext using React useContext.
- * 2. Validate that the hook is called inside an AuthProvider.
- * 3. Return the authentication state and signIn / signOut methods.
- * ============================================================================
- */
+// Access to the signed-in user and the sign in / sign out actions.
+import { useContext } from 'react';
+import { AuthContext } from '../context/contexts';
+
+export function useAuth() {
+  const auth = useContext(AuthContext);
+  if (!auth) throw new Error('useAuth must be used inside an AuthProvider.');
+  return auth;
+}

@@ -1,11 +1,5 @@
-/*
- * ============================================================================
- * REACT CONTEXT DEFINITIONS
- * File: client/src/context/contexts.js
- * Owner: Member 01 (AuthContext) & Member 07 (SocketContext)
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Create and export AuthContext using React createContext.
- * 2. Create and export SocketContext using React createContext.
- * ============================================================================
- */
+// Shared React contexts. AuthContext: Member 01. SocketContext: Member 07.
+import { createContext } from 'react';
+
+export const AuthContext = createContext(null);
+export const SocketContext = createContext(null);

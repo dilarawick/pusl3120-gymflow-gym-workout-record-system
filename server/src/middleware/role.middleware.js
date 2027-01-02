@@ -1,13 +1,9 @@
-/*
- * ============================================================================
- * MEMBER 01 – ROLE-BASED ACCESS CONTROL (RBAC) MIDDLEWARE
- * File: server/src/middleware/role.middleware.js
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Export authorizeRoles middleware accepting permitted roles (Admin,
- *    Trainer, Member).
- * 2. Verify req.user exists and matches one of the allowed roles.
- * 3. Return HTTP 403 Forbidden when role authorization fails; otherwise call
- *    next().
- * ============================================================================
- */
+// Role-based access control. Use after authenticate.
+import { sendError } from '../utils/apiResponse.js';
+
+export const authorizeRoles = (...roles) => (req, res, next) => {
+  if (!req.user || !roles.includes(req.user.role)) {
+    return sendError(res, 403, 'You do not have permission to do that.');
+  }
+  return next();
+};

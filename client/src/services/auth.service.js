@@ -1,15 +1,14 @@
-/*
- * ============================================================================
- * MEMBER 01 – AUTHENTICATION API SERVICE
- * File: client/src/services/auth.service.js
- * ============================================================================
- * ADD FINAL CODE HERE:
- * 1. Refer to src/authApi.js in the final GymFlow reference folder.
- * 2. Implement getCurrentUser() (GET /api/auth/me).
- * 3. Implement login({ email, password, role, remember }) (POST /api/auth/login).
- * 4. Implement register({ name, email, phone, password }) (POST /api/auth/register).
- * 5. Implement logout() (POST /api/auth/logout).
- * 6. Implement changePassword(currentPassword, newPassword) (POST /api/auth/password).
- * 7. Implement admin user-role management calls as needed.
- * ============================================================================
- */
+// Authentication and user account API calls.
+import { apiRequest } from './apiClient';
+
+export const getCurrentUser = () => apiRequest('auth/me');
+export const login = (details) => apiRequest('auth/login', 'POST', details);
+export const logout = () => apiRequest('auth/logout', 'POST');
+export const changePassword = (currentPassword, newPassword) =>
+  apiRequest('auth/password', 'POST', { currentPassword, newPassword });
+
+// Admin only
+export const listUsers = (role) => apiRequest(role ? `auth/users?role=${role}` : 'auth/users');
+export const createUser = (details) => apiRequest('auth/users', 'POST', details);
+export const updateUser = (id, changes) => apiRequest(`auth/users/${id}`, 'PATCH', changes);
+export const deleteUser = (id) => apiRequest(`auth/users/${id}`, 'DELETE');
